@@ -1,13 +1,5 @@
 :root {
-    --papel: #FBFCF8;
-    --quadriculado: #C9DCEB;
-    --tinta: #1F3A8A;
-    --vermelho: #C8322B;
-    --marca-texto: #FFE45C;
-    --fita: #E9DFC0;
-
-    --manuscrita: "Kalam", "Comic Sans MS", cursive;
-    --texto: "Atkinson Hyperlegible", Verdana, sans-serif;
+    /* cores e fontes vêm de worker/tema/tokens.json (Base.astro) */
 
     /* lado de um quadradinho; a entrelinha do texto acompanha */
     --q: 1.5rem;
@@ -94,7 +86,7 @@ a:focus-visible {
     align-items: center;
     height: var(--menu);
     padding: 0 1rem;
-    background: rgb(251 252 248 / 0.96);
+    background: color-mix(in srgb, var(--papel) 96%, transparent);
     border-bottom: 2px solid var(--vermelho);
 }
 
@@ -217,7 +209,7 @@ h1 {
     margin-bottom: var(--q);
     object-fit: cover;
     border: 0.4rem solid #fff;
-    box-shadow: 0 1px 3px rgb(31 58 138 / 0.3);
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--tinta) 30%, transparent);
     rotate: -2deg;
 }
 
@@ -436,7 +428,7 @@ h2::after {
     display: block;
     padding: 0.5rem;
     background: #fff;
-    box-shadow: 0 1px 2px rgb(31 58 138 / 0.25), 0 6px 14px -8px rgb(31 58 138 / 0.45);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--tinta) 25%, transparent), 0 6px 14px -8px color-mix(in srgb, var(--tinta) 45%, transparent);
 }
 
 .aula-foto::before {
