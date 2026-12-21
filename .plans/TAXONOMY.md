@@ -27,3 +27,5 @@ features, fixes, refactors, spikes, docs, chores
         - [Fase 1 do Roadmap 01: prova do worker (linha de comando)](roadmaps/roadmap-01/phases/phase-01/phase-01-prova-do-worker-animacoes.md)
       - **phase-02/**
         - [Fase 2 do Roadmap 01: migração para Astro e Trilhas públicas](roadmaps/roadmap-01/phases/phase-02/phase-02-migracao-astro-trilhas-publicas.md)
+      - **phase-03/**
+        - [Fase 3 do Roadmap 01: fila no repositório e worker como serviço](roadmaps/roadmap-01/phases/phase-03/phase-03-fila-worker-servico-systemd.md)

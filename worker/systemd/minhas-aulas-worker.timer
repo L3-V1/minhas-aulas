@@ -1,0 +1,11 @@
+# A cada 5 min depois do último ciclo, enquanto a sessão do Levi estiver aberta.
+[Unit]
+Description=Minhas Aulas: ciclo da fila a cada 5 min
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

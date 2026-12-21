@@ -26,7 +26,101 @@ uv run python -m worker publicar ../conteudo/animacoes/mru-introducao.json
 
 Outros comandos: `enviar <arquivo>` reenvia ao Drive o vídeo final já renderizado (útil se o upload falhou); `drive entrar` autoriza o Drive; `drive compartilhar <email>` compartilha a pasta Rascunhos.
 
-Estados nesta fase: `pedida → roteiro_em_revisao → roteiro_aprovado → produzindo → em_revisao → publicada`, ou `falhou` (com `motivo_falha`). Se o limite da assinatura for atingido, a CLI imprime `pausado até X` e sai com código 75, sem marcar falha; é só rodar de novo depois.
+Os comandos acima rodam uma etapa à mão. No dia a dia quem roda as etapas é a Fila (próxima seção). Se o limite da assinatura for atingido, a CLI imprime `pausado até X` e sai com código 75, sem marcar falha; é só rodar de novo depois. `publicar` aceita uma Animação `em_revisao` ou `aprovada`.
+
+## Fila e serviço
+
+O worker trabalha sozinho a partir dos arquivos de `conteudo/` num clone dedicado do repositório (`~/.local/share/minhas-aulas/repo`, ou `$MINHAS_AULAS_REPO`); o checkout de desenvolvimento não é tocado. A cada 5 min o timer do systemd roda `python -m worker ciclo`, que:
+
+1. pega a trava `worker.lock` (se outro ciclo está rodando, sai);
+2. se `pausa.json` diz que o limite de uso ainda vale, sai;
+3. sincroniza o clone com `origin/main` (`fetch` + `reset --hard`: nada local sobrevive);
+4. devolve ao estado anterior as Animações que ficaram em `produzindo` porque o processo morreu;
+5. enquanto houver item acionável, pega o mais antigo (pelo último commit que tocou o arquivo), grava `estado_anterior`, commita `produzindo` para o painel ver, roda a etapa e commita o resultado com o autor `worker`. Se o push for recusado por uma edição concorrente, o worker refaz o rebase ou, num conflito, reaplica só os campos que a etapa mudou sobre a versão remota.
+
+Todos os commits do worker levam `[skip ci]`, menos a publicação de Animação, que é o único que muda o site público e dispara o deploy.
+
+### Estados da Animação
+
+| Estado | Quem muda | O que o worker faz |
+|---|---|---|
+| `pedida` | humano | gera o Roteiro → `roteiro_em_revisao` |
+| `roteiro_em_revisao` | worker | nada (humano edita o `roteiro` e aprova) |
+| `roteiro_aprovado` | humano | produz o vídeo e envia ao Drive → `produzindo` → `em_revisao` |
+| `em_revisao` | worker | nada (humano assiste e aprova, pede ajuste ou descarta) |
+| `ajuste_pedido` | humano, com `{"texto": ..., "em": ...}` no fim de `comentarios` | ajusta o vídeo com o último comentário → `em_revisao` |
+| `aprovada` | humano | move no Drive para Publicadas e libera o link → `publicada` |
+| `publicada`, `descartada` | | nada (em `descartada`, o Drive não é tocado) |
+| `pausada` | worker, no limite de uso | guarda `pausada_ate` e `estado_anterior`; passada a hora, retoma a etapa |
+| `falhou` | worker, com `motivo_falha` | nada; para tentar de novo, volte o `estado` para `pedida`, `roteiro_aprovado` ou `ajuste_pedido` (o `estado_anterior` diz onde parou) |
+
+Tópico: `apostila: pedida` no frontmatter faz o worker escrever o corpo (a Apostila) e trocar para `apostila: rascunho`; o Professor revisa e muda para `publicada`. O campo opcional `orientacao_apostila` (texto livre) entra no pedido ao Claude. Se a geração falhar, fica `apostila: falhou` (o motivo vai no commit e no journal); volte para `pedida` para tentar de novo. Só a linha `apostila:` e o corpo são reescritos; o resto do frontmatter fica como está.
+
+### Pedir à mão
+
+Até o painel existir, é editar e dar push no checkout de desenvolvimento. Uma Animação nova:
+
+```json
+{
+  "id": "mru-grafico-velocidade",
+  "topico_id": "1-serie/cinematica/mru",
+  "topico": "Gráfico v × t no MRU",
+  "objetivo": "Ler a velocidade constante no gráfico v × t e o deslocamento como área.",
+  "publico": "Alunos da 1ª série do ensino médio",
+  "duracao_alvo": "2 min",
+  "estado": "pedida"
+}
+```
+
+em `conteudo/animacoes/mru-grafico-velocidade.json`. Para aprovar, pedir ajuste ou publicar, mude `estado` (e, no ajuste, acrescente o comentário em `comentarios`) e dê push.
+
+### Instalar o serviço
+
+1. Clone dedicado (usa a credencial do `gh auth git-credential` já configurada no `~/.gitconfig`):
+
+   ```bash
+   git clone https://github.com/L3-V1/minhas-aulas.git ~/.local/share/minhas-aulas/repo
+   ```
+
+2. Dependências no clone (a primeira vez compila o `manimpango`):
+
+   ```bash
+   cd ~/.local/share/minhas-aulas/repo/worker && uv sync
+   ```
+
+3. Um ciclo em primeiro plano, para conferir:
+
+   ```bash
+   cd ~/.local/share/minhas-aulas/repo/worker && uv run python -m worker ciclo
+   ```
+
+4. Units do systemd do usuário:
+
+   ```bash
+   mkdir -p ~/.config/systemd/user && cp ~/.local/share/minhas-aulas/repo/worker/systemd/minhas-aulas-worker.* ~/.config/systemd/user/
+   ```
+
+   ```bash
+   systemctl --user daemon-reload && systemctl --user enable --now minhas-aulas-worker.timer
+   ```
+
+Sem `loginctl enable-linger`: o serviço só roda com o Levi logado na sessão gráfica (o token do `gh` fica no chaveiro dela), coerente com "PC ligado".
+
+### Acompanhar e parar
+
+```bash
+journalctl --user -u minhas-aulas-worker -f
+```
+
+```bash
+systemctl --user list-timers minhas-aulas-worker.timer
+```
+
+```bash
+systemctl --user disable --now minhas-aulas-worker.timer
+```
+
+Para testar sem enviar nada: `uv run python -m worker ciclo --uma-vez --sem-push` (só o item mais antigo; commita no clone sem sincronizar nem dar push). Para simular o limite de uso, aponte `MINHAS_AULAS_CLAUDE` para um script que imprime `tests/fixtures/claude_limite_resets.json`.
 
 Saídas fora do repositório, em `~/.local/share/minhas-aulas/` (ou `$MINHAS_AULAS_DADOS`):
 
@@ -35,6 +129,7 @@ Saídas fora do repositório, em `~/.local/share/minhas-aulas/` (ou `$MINHAS_AUL
 - `vozes/`: modelo do Piper.
 - `consumo.jsonl`: uma linha por chamada ao Claude (etapa, turnos, tokens, custo equivalente, duração).
 - `drive-token.json` e `drive.json` (IDs das pastas).
+- `repo/`: o clone dedicado da Fila; `worker.lock` e `pausa.json` (até quando o limite de uso vale).
 
 ## Instalação
 
@@ -96,6 +191,8 @@ O escopo é `drive.file`: o app só vê os arquivos que ele mesmo criou. Em modo
 - **Roteiro** (`worker/roteiro.py`, `prompts/roteiro.md`): `claude -p` sem ferramentas e sem plugins/MCP do usuário (contexto de ~3 mil tokens em vez de ~54 mil). A resposta é validada (pydantic, 1 a 3 min a 150 palavras/min); se vier inválida, uma nova tentativa com o erro.
 - **Animação** (`worker/producao.py`, `prompts/animacao.md`): `claude -p` agêntico em `trabalho/<id>/`, com `Read/Write/Edit` e `Bash` só para `manim`, até 40 turnos e 25 min. O Claude escreve `cena.py` (uma `CadernoScene`, um `voiceover` por cena) e renderiza em `-ql`. O worker confere a prévia (existe, falas idênticas ao Roteiro, 54 a 198 s), renderiza a versão final em 1080p30 e envia ao Drive. Até 2 rodadas, a segunda com `--resume` e o problema encontrado.
 - **Ajuste**: mesmo diretório, `--resume` da sessão anterior (ou sessão nova, se expirou) e o comentário; o Roteiro não muda; o arquivo no Drive ganha nova revisão, com o mesmo link.
+- **Apostila** (`worker/apostila.py`, `prompts/apostila.md`): `claude -p` sem ferramentas, com título, resumo, Módulo, Trilha, `orientacao_apostila` e a Apostila de MRU como exemplo de estilo. Validação leve (não vazia, começa com `##`, `$$` pareados) e uma nova tentativa com o erro.
+- **Fila** (`worker/fila.py`, `worker/git.py`, `worker/topico.py`): o ciclo descrito em "Fila e serviço".
 - **Tema** (`tema/caderno.py`, `tema/tokens.json`): cores e fontes do site; `CadernoScene`, `titulo`, `texto`, `formula`, `destacar`, `circular`.
 
 ## Consumo medido

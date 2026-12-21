@@ -63,7 +63,9 @@ const topicos = defineCollection({
     titulo: texto,
     resumo: texto,
     ordem: z.number(),
-    apostila: z.enum(["pedida", "rascunho", "publicada"]),
+    // pedida -> rascunho (worker) -> publicada (Professor); falhou se o worker não conseguiu.
+    apostila: z.enum(["pedida", "rascunho", "publicada", "falhou"]),
+    orientacao_apostila: z.string().optional(),
     aulas: z.array(z.string()).default([]),
     animacoes_citadas: z.array(z.string()).default([]),
   }),

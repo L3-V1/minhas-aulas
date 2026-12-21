@@ -1,0 +1,17 @@
+# Um ciclo da fila do Minhas Aulas (python -m worker ciclo), disparado pelo .timer.
+# Roda no clone dedicado do worker; logs no journal:
+#   journalctl --user -u minhas-aulas-worker -f
+[Unit]
+Description=Minhas Aulas: ciclo da fila do worker
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/minhas-aulas/repo/worker
+# uv, claude e o TinyTeX (dvisvgm, latex) ficam fora do PATH padrão do systemd.
+Environment=PATH=%h/.local/bin:%h/.TinyTeX/bin/x86_64-linux:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+# O uv run sincroniza as dependências quando o uv.lock muda num pull.
+ExecStart=%h/.local/bin/uv run python -m worker ciclo
+TimeoutStartSec=2h
+Nice=10

@@ -41,3 +41,7 @@ _Evite_: script, prompt
 **Apostila**:
 O texto de estudo de um conteúdo, rascunhado pela IA e revisado pelo Professor antes de ser publicado.
 _Evite_: material, resumo, PDF
+
+**Fila**:
+O conjunto de Animações e Apostilas pedidas que o worker ainda tem de produzir, lido dos estados dos arquivos em `conteudo/`. O worker atende um item por vez, o mais antigo primeiro.
+_Evite_: job, tarefa, backlog
