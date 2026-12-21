@@ -9,4 +9,4 @@ workers_dev = true
 
 [vars]
 # Client ID do GitHub App "Minhas Aulas painel" (público; o segredo vai por `wrangler secret`).
-CLIENT_ID = "TROQUE-PELO-CLIENT-ID"
+CLIENT_ID = "Iv23lin3D20tMQdjot7p"
