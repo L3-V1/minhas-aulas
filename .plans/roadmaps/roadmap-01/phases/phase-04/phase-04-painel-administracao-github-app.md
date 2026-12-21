@@ -83,7 +83,6 @@ Alterados: `site/src/content.config.ts` (usa `esquemas.ts`), `site/astro.config.
 ## Pendências
 
 - Criar o GitHub App "Minhas Aulas painel" e instalá-lo em `minhas-aulas` e `minhas-aulas-teste`: configuração manual do Levi no github.com (passo a passo no README).
-- Criar o repositório de teste `L3-V1/minhas-aulas-teste` com a cópia de `conteudo/`: ação externa na conta do Levi, não feita sem aprovação.
 - Publicar o Worker `oauth/` (`wrangler login`, `secret put CLIENT_SECRET`, `deploy`), trocar o `CLIENT_ID` em `oauth/wrangler.toml` e definir `PAINEL_CLIENT_ID`/`PAINEL_OAUTH_URL` com `gh variable set`: dependem do App e da conta Cloudflare.
 - Verificação 2 a 6 (login real com conta colaboradora e não colaboradora, commits no repo de teste, conflito com push real, ciclo com o worker no repo de teste, fluxo do Professor em produção): dependem dos itens acima; a interface, os commits, o conflito e a Fila foram conferidos no navegador integrado com uma API do GitHub simulada.
 - Conta GitHub do Professor e convite como colaborador (Write): depende do Professor.
