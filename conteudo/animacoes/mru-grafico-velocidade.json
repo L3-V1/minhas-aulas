@@ -1,9 +1,20 @@
 {
   "id": "mru-grafico-velocidade",
-  "topico_id": "1-serie/cinematica/mru",
   "topico": "Gráfico v × t no MRU",
   "objetivo": "Entender que no MRU o gráfico da velocidade pelo tempo é uma reta horizontal e que a área sob essa reta é o deslocamento.",
   "publico": "Alunos da 1ª série do ensino médio",
   "duracao_alvo": "2 min",
-  "estado": "pedida"
+  "estado": "produzindo",
+  "roteiro": null,
+  "comentarios": [],
+  "drive_id": null,
+  "drive_link": null,
+  "video_local": null,
+  "sessao_claude": null,
+  "tentativas": 0,
+  "motivo_falha": null,
+  "estado_anterior": "pedida",
+  "pausada_ate": null,
+  "atualizado_em": "2026-12-21T11:01:17-03:00",
+  "topico_id": "1-serie/cinematica/mru"
 }
