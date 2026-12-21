@@ -1,0 +1,114 @@
+---
+import { getEntry, render } from "astro:content";
+import Base from "../../../../../layouts/Base.astro";
+import CartaoAula from "../../../../../components/CartaoAula.astro";
+import EmbedAnimacao from "../../../../../components/EmbedAnimacao.astro";
+import {
+  animacoesDoTopico,
+  aulasDoTopico,
+  partes,
+  topicosVisiveis,
+  urlPdf,
+  urlTrilhas,
+  type Topico,
+} from "../../../../../lib/conteudo";
+import "katex/dist/katex.min.css";
+
+export async function getStaticPaths() {
+  const topicos = await topicosVisiveis();
+  return topicos.map((topico) => {
+    const [trilha, modulo, slug] = topico.id.split("/");
+    return { params: { trilha, modulo, topico: slug }, props: { topico } };
+  });
+}
+
+const { topico } = Astro.props as { topico: Topico };
+const { trilha: idTrilha, modulo: idModulo } = partes(topico.id);
+const trilha = await getEntry("trilhas", idTrilha);
+const modulo = await getEntry("modulos", idModulo);
+const comApostila = topico.data.apostila === "publicada";
+const { Content } = await render(topico);
+const { proprias, citadas } = await animacoesDoTopico(topico);
+const donos = new Map(
+  await Promise.all(
+    citadas.map(async (a) => [a.id, await getEntry("topicos", a.data.topico_id!)] as const),
+  ),
+);
+const aulas = await aulasDoTopico(topico);
+---
+
+<Base titulo={`${topico.data.titulo}: ${modulo!.data.titulo}`} descricao={topico.data.resumo} pagina="trilhas">
+  <main>
+    <header class="cabecalho" id="topo">
+      <nav class="migalhas" aria-label="Você está em">
+        <a href={urlTrilhas()}>Trilhas</a> › <a href={urlTrilhas(idTrilha)}>{trilha!.data.titulo}</a> ›
+        <a href={`${urlTrilhas(idTrilha)}#modulo-${idModulo.split("/")[1]}`}>{modulo!.data.titulo}</a>
+      </nav>
+      <h1>{topico.data.titulo}</h1>
+      <p class="apresentacao">{topico.data.resumo}</p>
+      {
+        (comApostila || proprias.length > 0) && (
+          <p class="capa-acoes">
+            {comApostila && (
+              <a class="botao" href={urlPdf(topico.id)} download>
+                Baixar PDF<span class="so-leitor"> da Apostila</span>
+              </a>
+            )}
+            {proprias.length > 0 && (
+              <a class="capa-sobre" href="#animacoes">
+                Ver {proprias.length > 1 ? "as animações" : "a animação"}
+              </a>
+            )}
+          </p>
+        )
+      }
+    </header>
+
+    {
+      comApostila && (
+        <article class="apostila" aria-label="Apostila">
+          <Content />
+        </article>
+      )
+    }
+
+    {
+      proprias.length > 0 && (
+        <section class="secao" id="animacoes" aria-labelledby="titulo-animacoes">
+          <h2 id="titulo-animacoes">Animações</h2>
+          <div class="animacoes">
+            {proprias.map((animacao) => (
+              <EmbedAnimacao animacao={animacao} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      citadas.length > 0 && (
+        <section class="secao" aria-labelledby="titulo-citadas">
+          <h2 id="titulo-citadas">Animações citadas</h2>
+          <div class="animacoes">
+            {citadas.map((animacao) => (
+              <EmbedAnimacao animacao={animacao} dono={donos.get(animacao.id)} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      aulas.length > 0 && (
+        <section class="secao" aria-labelledby="titulo-aulas-relacionadas">
+          <h2 id="titulo-aulas-relacionadas">Aulas relacionadas</h2>
+          <ul class="galeria">
+            {aulas.map((aula) => (
+              <CartaoAula aula={aula} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </main>
+</Base>

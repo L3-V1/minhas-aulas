@@ -1,5 +1,6 @@
 {
   "id": "mru-introducao",
+  "topico_id": "1-serie/cinematica/mru",
   "topico": "Movimento Retilíneo Uniforme (MRU)",
   "objetivo": "Entender que no MRU a velocidade é constante, que o deslocamento é igual em intervalos de tempo iguais, e ler a função horária s = s0 + v·t e o gráfico s × t.",
   "publico": "Alunos da 1ª série do ensino médio",

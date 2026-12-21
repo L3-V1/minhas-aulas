@@ -1,0 +1,39 @@
+---
+import Base from "../../../layouts/Base.astro";
+import CartaoTopico from "../../../components/CartaoTopico.astro";
+import { arvoreDeTrilhas, urlTrilhas } from "../../../lib/conteudo";
+
+export async function getStaticPaths() {
+  const arvore = await arvoreDeTrilhas();
+  return arvore.map((galho) => ({ params: { trilha: galho.trilha.id }, props: galho }));
+}
+
+type Galho = Awaited<ReturnType<typeof arvoreDeTrilhas>>[number];
+const { trilha, modulos } = Astro.props as Galho;
+---
+
+<Base titulo={`${trilha.data.titulo}: Trilha de Física`} descricao={trilha.data.descricao} pagina="trilhas">
+  <main>
+    <header class="cabecalho" id="topo">
+      <nav class="migalhas" aria-label="Você está em">
+        <a href={urlTrilhas()}>Trilhas</a>
+      </nav>
+      <h1>{trilha.data.titulo}</h1>
+      <p class="apresentacao">{trilha.data.descricao}</p>
+    </header>
+
+    {
+      modulos.map(({ modulo, topicos }) => (
+        <section class="secao" aria-labelledby={`modulo-${modulo.id.split("/")[1]}`}>
+          <h2 id={`modulo-${modulo.id.split("/")[1]}`}>{modulo.data.titulo}</h2>
+          {modulo.data.descricao && <p class="trilha-descricao">{modulo.data.descricao}</p>}
+          <ol class="como-trabalho topicos">
+            {topicos.map((topico) => (
+              <CartaoTopico topico={topico} />
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+  </main>
+</Base>

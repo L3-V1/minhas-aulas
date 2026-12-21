@@ -1,0 +1,32 @@
+---
+import { urlTrilhas, type Animacao, type Topico } from "../lib/conteudo";
+
+interface Props {
+  animacao: Animacao;
+  /** Tópico dono, quando a Animação é citada por outro Tópico. */
+  dono?: Topico;
+}
+const { animacao, dono } = Astro.props;
+const titulo = animacao.data.roteiro?.titulo ?? animacao.id;
+---
+
+<figure class="animacao">
+  <div class="animacao-video">
+    <iframe
+      src={`https://drive.google.com/file/d/${animacao.data.drive_id}/preview`}
+      title={`Animação: ${titulo}`}
+      allow="autoplay; fullscreen"
+      allowfullscreen
+      loading="lazy"></iframe>
+  </div>
+  <figcaption>
+    <span class="animacao-titulo">{titulo}</span>
+    {
+      dono && (
+        <span class="animacao-dono">
+          do Tópico <a href={urlTrilhas(dono.id)}>{dono.data.titulo}</a>
+        </span>
+      )
+    }
+  </figcaption>
+</figure>

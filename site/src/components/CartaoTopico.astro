@@ -1,0 +1,13 @@
+---
+import { urlTrilhas, type Topico } from "../lib/conteudo";
+
+interface Props {
+  topico: Topico;
+}
+const { topico } = Astro.props;
+---
+
+<li>
+  <h4><a href={urlTrilhas(topico.id)}>{topico.data.titulo}</a></h4>
+  <p>{topico.data.resumo}</p>
+</li>

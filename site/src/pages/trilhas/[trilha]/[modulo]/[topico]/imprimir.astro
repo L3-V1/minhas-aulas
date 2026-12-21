@@ -1,0 +1,33 @@
+---
+// Página só para o PDF: título e Apostila, sem menu. scripts/gerar-pdfs.mjs a imprime em A4.
+import { getEntry, render } from "astro:content";
+import Base from "../../../../../layouts/Base.astro";
+import { partes, topicosComApostila, type Topico } from "../../../../../lib/conteudo";
+import "katex/dist/katex.min.css";
+
+export async function getStaticPaths() {
+  const topicos = await topicosComApostila();
+  return topicos.map((topico) => {
+    const [trilha, modulo, slug] = topico.id.split("/");
+    return { params: { trilha, modulo, topico: slug }, props: { topico } };
+  });
+}
+
+const { topico } = Astro.props as { topico: Topico };
+const { trilha: idTrilha, modulo: idModulo } = partes(topico.id);
+const trilha = await getEntry("trilhas", idTrilha);
+const modulo = await getEntry("modulos", idModulo);
+const { Content } = await render(topico);
+---
+
+<Base titulo={`Apostila: ${topico.data.titulo}`} descricao={topico.data.resumo} pagina="trilhas" impressao>
+  <main class="folha">
+    <header class="cabecalho">
+      <p class="anotacao">{trilha!.data.titulo} · {modulo!.data.titulo}</p>
+      <h1>{topico.data.titulo}</h1>
+    </header>
+    <article class="apostila">
+      <Content />
+    </article>
+  </main>
+</Base>

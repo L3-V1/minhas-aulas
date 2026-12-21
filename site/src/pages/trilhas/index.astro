@@ -1,0 +1,35 @@
+---
+import Base from "../../layouts/Base.astro";
+import { arvoreDeTrilhas, urlTrilhas } from "../../lib/conteudo";
+
+const arvore = await arvoreDeTrilhas();
+---
+
+<Base
+  titulo="Trilhas de estudo de Física"
+  descricao="Trilhas de estudo de Física: apostilas e animações organizadas por série e por assunto."
+  pagina="trilhas"
+>
+  <main>
+    <header class="cabecalho" id="topo">
+      <p class="anotacao">Material de estudo</p>
+      <h1>Trilhas</h1>
+      <p class="apresentacao">Percursos de estudo de Física, com apostilas para ler e imprimir e animações que explicam cada conteúdo.</p>
+    </header>
+
+    {arvore.length === 0 && <p class="aviso">Nenhuma Trilha publicada ainda. Volte em breve.</p>}
+    <ol class="trilhas">
+      {
+        arvore.map(({ trilha, modulos }) => (
+          <li class="secao">
+            <h2>
+              <a href={urlTrilhas(trilha.id)}>{trilha.data.titulo}</a>
+            </h2>
+            <p class="trilha-descricao">{trilha.data.descricao}</p>
+            <p class="anotacao">{modulos.map(({ modulo }) => modulo.data.titulo).join(" · ")}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </main>
+</Base>

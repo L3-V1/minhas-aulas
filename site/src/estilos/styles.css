@@ -123,6 +123,17 @@ a:focus-visible {
     font-weight: 700;
 }
 
+/* celulares bem estreitos: os cinco itens cabem numa linha */
+@media (max-width: 23rem) {
+    .menu ul {
+        gap: 0.6rem;
+    }
+
+    .menu a {
+        font-size: 1.0625rem;
+    }
+}
+
 /* Botão de traço à mão */
 
 .botao {
@@ -607,5 +618,309 @@ h2::after {
 
     .aula--destaque .aula-texto > :first-child {
         margin-top: 0;
+    }
+}
+
+
+/* ---------------------------------------------------------------
+   Trilhas: páginas de Trilha e Tópico, no mesmo caderno da landing
+   --------------------------------------------------------------- */
+
+.cabecalho {
+    padding-top: calc(var(--q) * 2);
+}
+
+.cabecalho h1 {
+    margin-top: calc(var(--q) / 2);
+    font-size: clamp(2rem, 6.5vw, 3.25rem);
+    line-height: 1.1;
+}
+
+.cabecalho .anotacao {
+    margin-top: 0;
+}
+
+/* trilha de navegação, anotada a lápis vermelho */
+.migalhas {
+    font-family: var(--manuscrita);
+    font-size: 1.1875rem;
+    color: var(--vermelho);
+}
+
+.migalhas a {
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+}
+
+.migalhas a:hover {
+    background: var(--marca-texto);
+}
+
+.trilhas {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.trilhas h2 a {
+    text-decoration: none;
+}
+
+.trilhas h2 a:hover {
+    background: var(--marca-texto);
+}
+
+.trilha-descricao {
+    max-width: 34rem;
+    margin-top: calc(var(--q) * 1.5);
+}
+
+.topicos h4 a {
+    text-decoration-color: var(--vermelho);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+}
+
+.topicos h4 a:hover {
+    background: var(--marca-texto);
+}
+
+/* Apostila */
+
+.apostila {
+    max-width: 40rem;
+}
+
+.apostila h2 {
+    margin-top: calc(var(--q) * 3);
+}
+
+.apostila h3 {
+    margin-top: calc(var(--q) * 2);
+    font-family: var(--manuscrita);
+    font-size: 1.5rem;
+    line-height: calc(var(--q) * 1.5);
+    color: var(--vermelho);
+}
+
+.apostila h2 + *,
+.apostila h3 + * {
+    margin-top: var(--q);
+}
+
+.apostila p,
+.apostila ul,
+.apostila ol,
+.apostila table,
+.apostila figure,
+.apostila .katex-display {
+    margin: var(--q) 0 0;
+}
+
+.apostila ul,
+.apostila ol {
+    padding-left: 1.5rem;
+}
+
+.apostila li + li,
+.apostila li > ol,
+.apostila li > table {
+    margin-top: calc(var(--q) / 2);
+}
+
+.apostila ol ol {
+    list-style: lower-alpha;
+}
+
+.apostila li::marker {
+    font-family: var(--manuscrita);
+    font-weight: 700;
+    color: var(--vermelho);
+}
+
+.apostila strong {
+    background: linear-gradient(var(--marca-texto), var(--marca-texto)) no-repeat 0 85% / 100% 45%;
+}
+
+.apostila .katex {
+    font-size: 1.1em;
+}
+
+.apostila .katex-display {
+    padding-block: calc(var(--q) / 4);
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.apostila table {
+    border-collapse: collapse;
+    background: var(--papel);
+}
+
+.apostila th,
+.apostila td {
+    min-width: 2.75rem;
+    padding: calc(var(--q) / 4) 0.75rem;
+    text-align: center;
+    border: 1.5px solid var(--tinta);
+}
+
+.apostila th:first-child,
+.apostila td:first-child {
+    text-align: left;
+}
+
+.grafico {
+    max-width: 26rem;
+}
+
+.grafico svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--papel);
+}
+
+.grafico path {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.grafico .grade {
+    stroke: var(--quadriculado);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+}
+
+.grafico .reta {
+    stroke-width: 2.6;
+}
+
+.grafico .degrau {
+    stroke: var(--vermelho);
+    stroke-width: 2.2;
+}
+
+.grafico circle {
+    fill: var(--vermelho);
+}
+
+.rotulos-grafico text {
+    font-family: var(--manuscrita);
+    font-size: 15px;
+    fill: var(--tinta);
+}
+
+.rotulos-grafico .destaque {
+    fill: var(--vermelho);
+    font-weight: 700;
+}
+
+.grafico figcaption {
+    margin-top: calc(var(--q) / 2);
+    font-family: var(--manuscrita);
+    font-size: 1.125rem;
+    color: var(--vermelho);
+}
+
+/* Animações: vídeo do Drive em 16:9, preso à folha como as fotos das Aulas */
+
+.animacoes {
+    display: grid;
+    gap: calc(var(--q) * 2.5);
+    margin-top: calc(var(--q) * 2);
+}
+
+.animacao {
+    max-width: 48rem;
+    margin: 0;
+}
+
+.animacao-video {
+    position: relative;
+    padding: 0.5rem;
+    background: #fff;
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--tinta) 25%, transparent), 0 6px 14px -8px color-mix(in srgb, var(--tinta) 45%, transparent);
+}
+
+.animacao-video iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    background: var(--tinta);
+}
+
+.animacao figcaption {
+    margin-top: calc(var(--q) / 2);
+}
+
+.animacao-titulo {
+    display: block;
+    font-family: var(--manuscrita);
+    font-size: 1.5rem;
+    line-height: calc(var(--q) * 1.25);
+}
+
+.animacao-dono {
+    display: block;
+    margin-top: calc(var(--q) / 4);
+    font-family: var(--manuscrita);
+    font-size: 1.125rem;
+    color: var(--vermelho);
+}
+
+/* Página de impressão da Apostila (vira PDF no build) */
+
+body.impressao {
+    background-image:
+        linear-gradient(color-mix(in srgb, var(--quadriculado) 45%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--quadriculado) 45%, transparent) 1px, transparent 1px);
+}
+
+.folha {
+    max-width: 44rem;
+    margin-inline: auto;
+    padding: 0 1rem calc(var(--q) * 2);
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 16mm 15mm;
+    }
+
+    body {
+        font-size: 11pt;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .folha {
+        max-width: none;
+        padding: 0;
+    }
+
+    .folha .cabecalho {
+        padding-top: 0;
+    }
+
+    .apostila {
+        max-width: none;
+    }
+
+    .apostila h2,
+    .apostila h3 {
+        break-after: avoid;
+    }
+
+    .apostila table,
+    .apostila figure,
+    .apostila .katex-display,
+    .apostila li {
+        break-inside: avoid;
     }
 }
