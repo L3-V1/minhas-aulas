@@ -1,0 +1,54 @@
+{
+  "id": "mru-introducao",
+  "topico": "Movimento Retilíneo Uniforme (MRU)",
+  "objetivo": "Entender que no MRU a velocidade é constante, que o deslocamento é igual em intervalos de tempo iguais, e ler a função horária s = s0 + v·t e o gráfico s × t.",
+  "publico": "Alunos da 1ª série do ensino médio",
+  "duracao_alvo": "2 min",
+  "estado": "publicada",
+  "roteiro": {
+    "titulo": "Movimento Retilíneo Uniforme: passos iguais em tempos iguais",
+    "cenas": [
+      {
+        "fala": "Imagine um carrinho andando numa pista reta. Ele não acelera nem freia. O velocímetro marca sempre o mesmo valor: dez metros por segundo. Esse é o movimento retilíneo uniforme. Retilíneo, porque a trajetória é uma reta. Uniforme, porque a velocidade não muda.",
+        "visual": "Um carrinho desenhado com retângulo e dois círculos desliza da esquerda para a direita sobre uma linha reta horizontal. Acima dele, uma seta constante com o rótulo $v = 10\\,\\text{m/s}$ acompanha o movimento."
+      },
+      {
+        "fala": "Vamos marcar a posição do carrinho numa régua. No instante zero, ele está na posição vinte metros. Depois de um segundo, trinta metros. Depois de dois segundos, quarenta metros. Depois de três segundos, cinquenta metros.",
+        "visual": "Uma régua graduada de 0 a 70 m aparece sob a pista. A cada segundo o carrinho para brevemente e um ponto marca sua posição, com os rótulos $t = 0\\,\\text{s}$ em 20 m, $t = 1\\,\\text{s}$ em 30 m, $t = 2\\,\\text{s}$ em 40 m e $t = 3\\,\\text{s}$ em 50 m."
+      },
+      {
+        "fala": "Repare no tamanho dos passos. Em cada segundo, o carrinho anda exatamente dez metros. Intervalos de tempo iguais, deslocamentos iguais. É isso que significa velocidade constante. Se a velocidade mudasse, os passos teriam tamanhos diferentes.",
+        "visual": "Entre pontos consecutivos da régua surgem setas curvas iguais, cada uma com o rótulo $\\Delta s = 10\\,\\text{m}$, destacadas em cor. Ao lado, uma tabela pequena com colunas $t\\,(\\text{s})$ e $s\\,(\\text{m})$: 0 e 20, 1 e 30, 2 e 40, 3 e 50."
+      },
+      {
+        "fala": "Podemos escrever tudo isso numa fórmula, a função horária: s igual a s zero mais v vezes t. O s é a posição no instante t. O s zero é a posição inicial. E o v é a velocidade. No nosso carrinho, fica: s igual a vinte mais dez vezes t.",
+        "visual": "A fórmula $s = s_0 + v \\cdot t$ aparece no centro, e cada termo é destacado em sequência com uma legenda curta. Em seguida, $s_0$ e $v$ se transformam em números, formando $s = 20 + 10 \\cdot t$."
+      },
+      {
+        "fala": "Vamos testar. Qual é a posição em cinco segundos? Vinte mais dez vezes cinco. Dez vezes cinco dá cinquenta. Vinte mais cinquenta dá setenta. Então, no instante cinco segundos, o carrinho está na posição setenta metros.",
+        "visual": "Abaixo da fórmula aparece a conta passo a passo: $s = 20 + 10 \\cdot 5$, depois $s = 20 + 50$, depois $s = 70\\,\\text{m}$, com o resultado circulado. Na régua, o carrinho avança até a marca de 70 m."
+      },
+      {
+        "fala": "Agora, o gráfico da posição em função do tempo. O tempo fica no eixo horizontal, e a posição no eixo vertical. Os pontos da tabela ficam todos alinhados, formando uma reta. A reta corta o eixo vertical em vinte metros, a posição inicial. E a cada segundo, ela sobe dez metros. Essa inclinação é a velocidade.",
+        "visual": "Eixos com $t\\,(\\text{s})$ de 0 a 5 e $s\\,(\\text{m})$ de 0 a 70; os pontos (0, 20), (1, 30), (2, 40), (3, 50), (4, 60) e (5, 70) aparecem um a um e uma reta passa por todos. O ponto (0, 20) é destacado, e um degrau de 1 s na horizontal e 10 m na vertical é desenhado sob a reta com o rótulo $v = \\frac{\\Delta s}{\\Delta t} = 10\\,\\text{m/s}$."
+      },
+      {
+        "fala": "Resumindo. No movimento retilíneo uniforme, a velocidade é constante. Em tempos iguais, o móvel percorre distâncias iguais. A posição segue a função s igual a s zero mais v vezes t. E o gráfico da posição pelo tempo é sempre uma reta, cuja inclinação é a velocidade.",
+        "visual": "Tela de resumo com três itens surgindo em sequência: a pista com as setas iguais de $10\\,\\text{m}$, a fórmula $s = s_0 + v \\cdot t$ em destaque e uma miniatura do gráfico $s \\times t$ em reta. O carrinho atravessa a parte de baixo da tela uma última vez."
+      }
+    ]
+  },
+  "comentarios": [
+    {
+      "texto": "deixe o gráfico s×t maior",
+      "em": "2026-12-21T10:23:53-03:00"
+    }
+  ],
+  "drive_id": "1ApXGlm33-kGx4e8iUR5KF__yAB__g0rf",
+  "drive_link": "https://drive.google.com/file/d/1ApXGlm33-kGx4e8iUR5KF__yAB__g0rf/view?usp=drivesdk",
+  "video_local": "/home/levi/.local/share/minhas-aulas/trabalho/mru-introducao/media/videos/cena/1080p30/Animacao.mp4",
+  "sessao_claude": "7071ab8a-b10a-4e98-a8d5-c41dffc0b970",
+  "tentativas": 4,
+  "motivo_falha": null,
+  "atualizado_em": "2026-12-21T10:25:45-03:00"
+}

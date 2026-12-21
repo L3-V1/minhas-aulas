@@ -1,7 +1,8 @@
 ---
 titulo: Fase 1 do Roadmap 01: prova do worker (linha de comando)
 data: 2026-12-21
-status: aprovado
+status: implementado
+implementado_em: 2026-12-21
 tipo: phase
 numero: "01"
 pai: roadmaps/roadmap-01
