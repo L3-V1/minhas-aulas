@@ -1,0 +1,50 @@
+---
+// Painel de administração: uma página estática que, no navegador, entra com o GitHub e grava
+// em conteudo/ por commits na API (ADR 0002 e 0003). Fora do menu e dos buscadores.
+// O Preact é montado por um <script> do Astro (arquivo .js em /_astro/), não por client:only,
+// cuja ilha usa script inline: assim a CSP aceita só scripts do próprio site.
+import { urlFontes, variaveisTema } from "../../lib/tema";
+import "../../estilos/styles.css";
+import "katex/dist/katex.min.css";
+import "../../painel/painel.css";
+
+const oauth = import.meta.env.PUBLIC_OAUTH_URL ? new URL(import.meta.env.PUBLIC_OAUTH_URL).origin : "";
+const csp = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https://avatars.githubusercontent.com",
+  `connect-src 'self' https://api.github.com ${oauth}`.trim(),
+  "frame-src https://drive.google.com",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join("; ");
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>Painel: Minhas Aulas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={urlFontes} rel="stylesheet" />
+    <style is:inline set:html={`:root { ${variaveisTema} }`}></style>
+  </head>
+  <body>
+    <div id="painel" class="painel">
+      <p class="painel-carregando">Carregando o painel...</p>
+      <noscript><p>O painel precisa de JavaScript ligado.</p></noscript>
+    </div>
+    <script>
+      import { montar } from "../../painel/montar";
+      montar(document.getElementById("painel")!);
+    </script>
+  </body>
+</html>

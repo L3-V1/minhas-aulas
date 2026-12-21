@@ -1,3 +1,8 @@
 site/node_modules/
 site/dist/
 site/.astro/
+
+# variáveis locais (o modelo fica em site/.env.example)
+.env
+.env.*
+!.env.example
