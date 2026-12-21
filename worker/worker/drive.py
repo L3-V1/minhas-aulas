@@ -100,6 +100,8 @@ def enviar_video(anim: Animacao, video: Path, svc=None) -> None:
 
 def publicar(anim: Animacao, svc=None) -> None:
     """Move para Publicadas e libera para qualquer pessoa com o link."""
+    if anim.estado not in ("em_revisao", "aprovada", "produzindo"):
+        raise SystemExit(f"estado '{anim.estado}': só dá para publicar uma Animação em revisão ou aprovada")
     if not anim.drive_id:
         raise SystemExit("a Animação ainda não foi enviada ao Drive")
     svc = svc or servico()

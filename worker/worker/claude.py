@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 from dataclasses import dataclass, field
@@ -148,9 +149,10 @@ def rodar(
     """Roda `claude -p`. `tools=""` desliga as ferramentas (bem mais barato para só gerar texto).
 
     Plugins, MCP e skills do usuário ficam de fora para o contexto ser pequeno e previsível.
+    O executável pode ser trocado por MINHAS_AULAS_CLAUDE (ex.: um script que simula o limite).
     """
     cmd = [
-        "claude", "-p", prompt,
+        os.environ.get("MINHAS_AULAS_CLAUDE", "claude"), "-p", prompt,
         "--output-format", "json",
         "--strict-mcp-config",
         "--disable-slash-commands",

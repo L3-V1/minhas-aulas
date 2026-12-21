@@ -1,4 +1,4 @@
-"""CLI do worker: python -m worker roteiro|animar|ajustar|enviar|publicar <arquivo> | drive entrar|compartilhar."""
+"""CLI do worker: python -m worker roteiro|animar|ajustar|enviar|publicar <arquivo> | ciclo | drive entrar|compartilhar."""
 
 from __future__ import annotations
 
@@ -54,11 +54,17 @@ def _publicar(args) -> None:
     from worker import drive
 
     anim = Animacao.carregar(args.arquivo)
-    if anim.estado != "em_revisao":
-        raise SystemExit(f"estado '{anim.estado}': só dá para publicar uma Animação em revisão")
+    if anim.estado not in ("em_revisao", "aprovada"):
+        raise SystemExit(f"estado '{anim.estado}': só dá para publicar uma Animação em revisão ou aprovada")
     drive.publicar(anim)
     anim.salvar(args.arquivo)
     print(f"Publicada: {anim.drive_link}")
+
+
+def _ciclo(args) -> int:
+    from worker import fila
+
+    return fila.ciclo(uma_vez=args.uma_vez, sem_push=args.sem_push)
 
 
 def _drive(args) -> None:
@@ -88,6 +94,10 @@ def analisador() -> argparse.ArgumentParser:
     s.add_argument("arquivo", type=Path)
     s.add_argument("--comentario", required=True)
     s.set_defaults(func=_ajustar)
+    s = sub.add_parser("ciclo", help="um ciclo da fila: roda as etapas pedidas em conteudo/ e envia por commit")
+    s.add_argument("--uma-vez", action="store_true", help="processa só o item mais antigo")
+    s.add_argument("--sem-push", action="store_true", help="commita no clone sem sincronizar nem enviar")
+    s.set_defaults(func=_ciclo)
     s = sub.add_parser("drive", help="autoriza o Drive ou compartilha Rascunhos")
     dsub = s.add_subparsers(dest="acao", required=True)
     dsub.add_parser("entrar").set_defaults(func=_drive)
@@ -101,7 +111,7 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     args = analisador().parse_args(argv)
     try:
-        args.func(args)
+        codigo = args.func(args)
     except LimitePausado as e:
         print(str(e))
         return config.CODIGO_PAUSADO
@@ -113,7 +123,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"falhou: {e}", file=sys.stderr)
             return 1
         raise
-    return 0
+    return codigo or 0
 
 
 if __name__ == "__main__":

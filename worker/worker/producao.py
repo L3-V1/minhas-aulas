@@ -166,14 +166,20 @@ def animar(anim: Animacao, caminho: Path, chamar=claude.rodar, renderizar=render
     _produzir(anim, caminho, d, "animar", prompt, None, chamar, renderizar, enviar)
 
 
-def ajustar(anim: Animacao, caminho: Path, comentario: str, chamar=claude.rodar,
+def ajustar(anim: Animacao, caminho: Path, comentario: str | None = None, chamar=claude.rodar,
             renderizar=renderizar_final, enviar=_enviar_drive) -> None:
-    if anim.estado not in ("em_revisao", "falhou"):
+    """Com `comentario`, anexa e ajusta (CLI); sem ele, usa o último de `comentarios` (fila)."""
+    if anim.estado not in ("em_revisao", "ajuste_pedido", "produzindo", "falhou"):
         raise FalhaProducao(f"estado '{anim.estado}': só dá para ajustar uma Animação em revisão")
     d = config.trabalho(anim.id)
     if not (d / CENA).exists():
         raise FalhaProducao(f"não achei {d / CENA}; rode animar antes")
-    anim.comentarios.append({"texto": comentario, "em": agora_iso()})
+    if comentario is not None:
+        anim.comentarios.append({"texto": comentario, "em": agora_iso()})
+    elif anim.comentarios and anim.comentarios[-1].get("texto", "").strip():
+        comentario = anim.comentarios[-1]["texto"]
+    else:
+        raise FalhaProducao("pedido de ajuste sem comentário em 'comentarios'")
     modelo = (config.PROMPTS / "ajuste.md").read_text(encoding="utf-8")
     prompt = modelo.replace("{{comentario}}", comentario)
     _produzir(anim, caminho, d, "ajustar", prompt, anim.sessao_claude,

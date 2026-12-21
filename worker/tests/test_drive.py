@@ -1,3 +1,4 @@
+import pytest
 import json
 
 from worker import config, drive
@@ -80,7 +81,14 @@ def test_envio_cria_depois_atualiza_e_publicar_move(tmp_path, monkeypatch):
     drive.enviar_video(anim, video, svc=svc)
     assert anim.drive_id == primeiro and svc.log[-1] == ("update", primeiro)
 
+    anim.estado = "aprovada"
     drive.publicar(anim, svc=svc)
     assert svc.arquivos[primeiro]["parents"] == [pastas["publicadas"]]
     assert ("perm", primeiro, "anyone") in svc.log
     assert anim.estado == "publicada"
+
+
+def test_publicar_recusa_animacao_nao_aprovada():
+    anim = Animacao(id="mru", estado="roteiro_em_revisao", drive_id="d")
+    with pytest.raises(SystemExit, match="aprovada"):
+        drive.publicar(anim, svc=DriveFalso())

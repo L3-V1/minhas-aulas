@@ -26,3 +26,14 @@ def test_json_legivel_em_utf8(tmp_path):
     texto = arq.read_text(encoding="utf-8")
     assert "Retilíneo" in texto
     assert '\n  "topico"' in texto
+
+
+def test_campos_da_fila_e_acionaveis(tmp_path):
+    from worker.animacao import ACIONAVEIS, Animacao
+
+    anim = Animacao(id="x", estado="pausada", estado_anterior="pedida", pausada_ate="2026-12-21T15:00:00-03:00")
+    anim.salvar(tmp_path / "x.json")
+    salvo = Animacao.carregar(tmp_path / "x.json")
+    assert salvo.estado_anterior == "pedida" and salvo.pausada_ate.startswith("2026-12-21")
+    assert salvo.extras == {}
+    assert {"pedida", "roteiro_aprovado", "ajuste_pedido", "aprovada", "pausada"} == set(ACIONAVEIS)

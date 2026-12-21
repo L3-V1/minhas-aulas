@@ -10,6 +10,10 @@ from pathlib import Path
 from typing import Any
 
 
+# Estados em que o worker tem algo a fazer (`pausada` só depois de `pausada_ate`).
+ACIONAVEIS = ("pedida", "roteiro_aprovado", "ajuste_pedido", "aprovada", "pausada")
+
+
 def agora_iso() -> str:
     return datetime.now().astimezone().isoformat(timespec="seconds")
 
@@ -30,12 +34,17 @@ class Animacao:
     sessao_claude: str | None = None
     tentativas: int = 0
     motivo_falha: str | None = None
+    estado_anterior: str | None = None
+    pausada_ate: str | None = None
     atualizado_em: str | None = None
     extras: dict[str, Any] = field(default_factory=dict, repr=False)
 
     @classmethod
     def carregar(cls, caminho: Path) -> "Animacao":
-        dados = json.loads(Path(caminho).read_text(encoding="utf-8"))
+        return cls.de_dict(json.loads(Path(caminho).read_text(encoding="utf-8")))
+
+    @classmethod
+    def de_dict(cls, dados: dict) -> "Animacao":
         conhecidos = {f.name for f in fields(cls)} - {"extras"}
         return cls(
             **{k: v for k, v in dados.items() if k in conhecidos},

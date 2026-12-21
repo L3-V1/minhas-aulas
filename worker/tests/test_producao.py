@@ -154,3 +154,27 @@ def test_ajustar_comeca_sessao_nova_se_a_antiga_expirou(tmp_path, sem_ffprobe):
     falso = ClaudeFalso([claude.ErroClaude("No conversation found with session ID: sess-1"), "ok"])
     producao.ajustar(anim, caminho, "x", chamar=falso, renderizar=renderizar_falso, enviar=lambda a, v: None)
     assert [c["resume"] for c in falso.chamadas] == ["sess-1", None]
+
+
+def test_ajustar_a_partir_de_ajuste_pedido_usa_o_ultimo_comentario(tmp_path, sem_ffprobe):
+    anim, caminho = preparar_anim(tmp_path)
+    producao.animar(anim, caminho, chamar=ClaudeFalso(["ok"]), renderizar=renderizar_falso,
+                    enviar=lambda a, v: None)
+    anim.comentarios.append({"texto": "antigo", "em": "x"})
+    anim.comentarios.append({"texto": "seta mais grossa", "em": "y"})
+    anim.estado = "ajuste_pedido"
+    falso = ClaudeFalso(["ok"])
+    producao.ajustar(anim, caminho, chamar=falso, renderizar=renderizar_falso, enviar=lambda a, v: None)
+    salvo = Animacao.carregar(caminho)
+    assert salvo.estado == "em_revisao"
+    assert len(salvo.comentarios) == 2
+    assert "seta mais grossa" in falso.chamadas[0]["prompt"]
+
+
+def test_ajustar_sem_comentario_falha(tmp_path, sem_ffprobe):
+    anim, caminho = preparar_anim(tmp_path)
+    producao.animar(anim, caminho, chamar=ClaudeFalso(["ok"]), renderizar=renderizar_falso,
+                    enviar=lambda a, v: None)
+    anim.estado = "ajuste_pedido"
+    with pytest.raises(producao.FalhaProducao, match="comentário"):
+        producao.ajustar(anim, caminho, chamar=ClaudeFalso([]))

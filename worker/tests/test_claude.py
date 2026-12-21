@@ -98,3 +98,17 @@ def test_rodar_agentico_passa_ferramentas_e_resume(monkeypatch, fixture_texto, t
     assert cmd[cmd.index("--allowedTools") + 1] == "Read,Write"
     assert cmd[cmd.index("--resume") + 1] == "sess"
     assert cmd[cmd.index("--max-turns") + 1] == "40"
+
+
+def test_executavel_vem_de_minhas_aulas_claude(monkeypatch, fixture_texto, tmp_path):
+    chamadas = {}
+
+    class Proc:
+        returncode = 0
+        stdout = fixture_texto("claude_ok.json")
+        stderr = ""
+
+    monkeypatch.setenv("MINHAS_AULAS_CLAUDE", "/tmp/claude-falso")
+    monkeypatch.setattr(claude.subprocess, "run", lambda cmd, **kw: chamadas.setdefault("cmd", cmd) and Proc())
+    claude.rodar("oi", cwd=tmp_path, etapa="roteiro", animacao_id="mru")
+    assert chamadas["cmd"][0] == "/tmp/claude-falso"
