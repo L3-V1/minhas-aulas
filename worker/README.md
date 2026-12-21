@@ -208,6 +208,12 @@ Primeira Animação (MRU, 7 cenas, 113 s), em 21/12/2026, modelo Opus 5.5 pela a
 
 O render final em 1080p30 (feito pelo worker, sem turnos) leva cerca de 2 a 3 min.
 
+Primeiro ciclo real da Fila, em 21/12/2026: a Animação `mru-grafico-velocidade` (7 cenas, 106 s) custou US$ 0,08 no Roteiro e US$ 0,64 na Animação (30 turnos, uma rodada; ciclo de 4 min 25 s com render e envio).
+
+| Etapa | Turnos | Tokens de saída | Cache lido | Custo equivalente | Tempo do Claude |
+|---|---|---|---|---|---|
+| Apostila (Velocidade média, ~1.270 palavras) | 1 | 4,3 mil | 2,6 mil | US$ 0,12 | 38 s |
+
 Notas:
 
 - Uma primeira tentativa de Animação gastou mais US$ 1,43 (2 rodadas, 45 turnos) porque o `dvisvgm` não estava no PATH do Claude; corrigido (o worker passa o PATH do venv e do TinyTeX para o `claude -p`).

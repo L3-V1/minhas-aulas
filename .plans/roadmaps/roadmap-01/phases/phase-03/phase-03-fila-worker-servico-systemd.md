@@ -90,6 +90,4 @@ Alterados: `worker/worker/{__main__,animacao,producao,drive,config}.py`, `worker
 
 ## Pendências
 
-- Ciclo real no clone dedicado (verificação 2 e 3: Roteiro, vídeo no Drive, ajuste, publicação com deploy do Actions, Apostila com o Claude de verdade): depende do push desta fase, que a implementação não faz; o mesmo fluxo foi validado com o Claude falso (`MINHAS_AULAS_CLAUDE`) contra um remoto bare local.
-- Instalar o timer e conferir `systemctl --user list-timers` e o `journalctl` (verificação 5): depende do clone dedicado com o código desta fase, ou seja, do push; os passos estão no `worker/README.md` e as units passam no `systemd-analyze --user verify`.
-- Registrar no README o consumo medido da Apostila (verificação 6): só sai de uma geração real.
+- Ajuste por comentário no ciclo real (`ajuste_pedido` → `em_revisao`): não testado no fluxo com o Claude de verdade, porque a Animação de teste foi aprovada e publicada direto; coberto só pelos testes com Claude falso.
