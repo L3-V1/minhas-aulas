@@ -4,7 +4,7 @@
   "objetivo": "Entender que no MRU o gráfico da velocidade pelo tempo é uma reta horizontal e que a área sob essa reta é o deslocamento.",
   "publico": "Alunos da 1ª série do ensino médio",
   "duracao_alvo": "2 min",
-  "estado": "produzindo",
+  "estado": "publicada",
   "roteiro": {
     "titulo": "Gráfico da velocidade pelo tempo no movimento uniforme",
     "cenas": [
@@ -45,8 +45,8 @@
   "sessao_claude": "3fca0b2c-4eed-494b-ad54-6700310bff84",
   "tentativas": 1,
   "motivo_falha": null,
-  "estado_anterior": "aprovada",
+  "estado_anterior": null,
   "pausada_ate": null,
-  "atualizado_em": "2026-12-21T11:12:33-03:00",
+  "atualizado_em": "2026-12-21T11:12:38-03:00",
   "topico_id": "1-serie/cinematica/mru"
 }
