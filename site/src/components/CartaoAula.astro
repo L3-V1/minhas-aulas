@@ -1,0 +1,29 @@
+---
+import { Image } from "astro:assets";
+import type { Aula } from "../lib/conteudo";
+
+interface Props {
+  aula: Aula;
+  /** "article" para a Aula em destaque; "li" nas galerias. */
+  tag?: "li" | "article";
+  destaque?: boolean;
+}
+const { aula, tag: Tag = "li", destaque = false } = Astro.props;
+const { titulo, descricao, imagem, video } = aula.data;
+---
+
+<Tag class:list={["aula", { "aula--destaque": destaque }]}>
+  <a class="aula-link" href={video} target="_blank" rel="noopener">
+    <span class="aula-foto">
+      <Image src={imagem} width={800} alt={`Imagem da aula ${titulo}`} loading="lazy" />
+    </span>
+    <div class="aula-texto">
+      {destaque && <p class="anotacao">Aula mais recente</p>}
+      <h3 class="aula-titulo"><span>{titulo}</span></h3>
+      <p class="aula-descricao">{descricao}</p>
+      <span class="aula-assistir">
+        Assistir ao vídeo<span class="so-leitor"> (abre o Google Drive em nova aba)</span>
+      </span>
+    </div>
+  </a>
+</Tag>

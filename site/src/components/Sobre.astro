@@ -1,0 +1,37 @@
+---
+// Sem `sobre` e sem `comoTrabalho` a seção não é renderizada (e o menu esconde o item).
+import { professor } from "../lib/conteudo";
+const p = await professor();
+const sobre = p.sobre ?? [];
+const notas = p.comoTrabalho ?? [];
+---
+
+{
+  (sobre.length > 0 || notas.length > 0) && (
+    <section class="secao sobre" id="sobre" aria-labelledby="titulo-sobre">
+      <h2 id="titulo-sobre">Sobre</h2>
+      {sobre.length > 0 && (
+        <div class="sobre-texto">
+          {sobre.map((paragrafo) => (
+            <p>{paragrafo}</p>
+          ))}
+        </div>
+      )}
+      {notas.length > 0 && (
+        <>
+          <h3 class="subtitulo" id="titulo-como-trabalho">
+            Como eu trabalho
+          </h3>
+          <ol class="como-trabalho" aria-labelledby="titulo-como-trabalho">
+            {notas.map((nota) => (
+              <li>
+                <h4>{nota.titulo}</h4>
+                <p>{nota.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+    </section>
+  )
+}

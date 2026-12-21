@@ -1,0 +1,19 @@
+---
+import { professor } from "../lib/conteudo";
+const p = await professor();
+---
+
+<section class="secao contato" id="contato" aria-labelledby="titulo-contato">
+  <h2 id="titulo-contato">Contato</h2>
+  {p.chamadaContato && <p class="chamada-contato">{p.chamadaContato}</p>}
+  {
+    p.email && (
+      <p>
+        <a class="botao botao--grande" href={`mailto:${p.email}`}>
+          {p.email}
+        </a>
+      </p>
+    )
+  }
+  <p class="contato-escola">{p.nome}, professor de {p.disciplina} na {p.escola}.</p>
+</section>

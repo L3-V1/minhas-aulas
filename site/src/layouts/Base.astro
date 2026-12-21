@@ -1,0 +1,67 @@
+---
+// Moldura de todas as páginas: <head>, cores e fontes de worker/tema/tokens.json, menu e rodapé.
+import tokens from "../../../worker/tema/tokens.json";
+import Menu from "../components/Menu.astro";
+import { arvoreDeTrilhas, professor } from "../lib/conteudo";
+import "../estilos/styles.css";
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  /** "inicio" na landing; "trilhas" nas páginas de Trilha e Tópico. */
+  pagina: "inicio" | "trilhas";
+  /** Página de impressão da Apostila: sem menu e sem rodapé. */
+  impressao?: boolean;
+}
+const { titulo, descricao, pagina, impressao = false } = Astro.props;
+
+// Pilhas de fonte: a fonte do tema primeiro, as de reserva depois.
+const reservas: Record<string, string> = {
+  manuscrita: '"Comic Sans MS", cursive',
+  texto: "Verdana, sans-serif",
+};
+const variaveis = [
+  ...Object.entries(tokens.cores).map(([nome, cor]) => `--${nome.replaceAll("_", "-")}: ${cor};`),
+  ...Object.entries(tokens.fontes).map(([nome, fonte]) => `--${nome}: "${fonte}", ${reservas[nome] ?? "sans-serif"};`),
+].join(" ");
+const familias = Object.values(tokens.fontes)
+  .map((fonte) => `family=${fonte.replaceAll(" ", "+")}:wght@400;700`)
+  .join("&");
+
+const p = await professor();
+const mostrarSobre = Boolean(p.sobre?.length || p.comoTrabalho?.length);
+const mostrarTrilhas = (await arvoreDeTrilhas()).length > 0;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={descricao} />
+    {impressao && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="data:," />
+    <title>{titulo}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={`https://fonts.googleapis.com/css2?${familias}&display=swap`} rel="stylesheet" />
+    <style is:inline set:html={`:root { ${variaveis} }`}></style>
+    <slot name="head" />
+  </head>
+
+  <body class:list={{ impressao }}>
+    {impressao ? (
+      <slot />
+    ) : (
+      <>
+        <Menu pagina={pagina} mostrarSobre={mostrarSobre} mostrarTrilhas={mostrarTrilhas} />
+        <div class="pagina">
+          <slot />
+          <footer class="rodape">
+            {pagina === "inicio" ? <a href="#inicio">Voltar ao início ↑</a> : <a href="#topo">Voltar ao topo ↑</a>}
+          </footer>
+        </div>
+      </>
+    )}
+  </body>
+</html>

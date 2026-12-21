@@ -1,0 +1,73 @@
+---
+import { base, urlTrilhas } from "../lib/conteudo";
+
+interface Props {
+  pagina: "inicio" | "trilhas";
+  mostrarSobre: boolean;
+  mostrarTrilhas: boolean;
+}
+const { pagina, mostrarSobre, mostrarTrilhas } = Astro.props;
+// Na landing os itens de seção são âncoras; nas páginas internas voltam para a landing.
+const secao = (id: string) => (pagina === "inicio" ? `#${id}` : `${base}#${id}`);
+---
+
+<nav class="menu" aria-label="Seções">
+  <ul>
+    <li><a href={secao("inicio")}>Início</a></li>
+    {mostrarSobre && <li><a href={secao("sobre")}>Sobre</a></li>}
+    <li><a href={secao("aulas")}>Aulas</a></li>
+    {
+      mostrarTrilhas && (
+        <li>
+          <a href={urlTrilhas()} aria-current={pagina === "trilhas" ? "true" : undefined}>
+            Trilhas
+          </a>
+        </li>
+      )
+    }
+    <li><a href={secao("contato")}>Contato</a></li>
+  </ul>
+</nav>
+
+<script>
+  // Grifa no menu a seção que está na tela. Só age na landing, onde os itens são âncoras (#sobre).
+  // Sem JS, o menu continua funcionando como âncoras.
+  function marcarMenu() {
+    if (!("IntersectionObserver" in window)) return;
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.menu a[href^="#"]'));
+    if (links.length === 0) return;
+    const secoes = links.map((link) => document.getElementById(link.hash.slice(1)));
+    const visiveis = new Set<Element>();
+    let noFim = false;
+
+    function atualizar() {
+      // No fim da página, a última seção pode ser curta demais para chegar ao topo.
+      const atual = noFim ? secoes[secoes.length - 1] : secoes.filter((s) => s && visiveis.has(s)).pop();
+      if (!atual) return;
+      links.forEach((link, i) => {
+        if (secoes[i] === atual) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    // Uma seção conta como atual quando ocupa a faixa de cima da tela (os primeiros 40%).
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        entradas.forEach((e) => (e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target)));
+        atualizar();
+      },
+      { rootMargin: "0px 0px -60% 0px" },
+    );
+    secoes.forEach((s) => s && observador.observe(s));
+
+    const rodape = document.querySelector(".rodape");
+    if (rodape) {
+      new IntersectionObserver(([e]) => {
+        noFim = Boolean(e?.isIntersecting);
+        atualizar();
+      }).observe(rodape);
+    }
+  }
+
+  marcarMenu();
+</script>

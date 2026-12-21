@@ -1,0 +1,14 @@
+---
+// A Aula de maior `ordem` é a mais recente e aparece com mais espaço.
+import CartaoAula from "./CartaoAula.astro";
+import type { Aula } from "../lib/conteudo";
+
+interface Props {
+  aula?: Aula;
+}
+const { aula } = Astro.props;
+---
+
+<div class="destaque">
+  {aula && <CartaoAula aula={aula} tag="article" destaque />}
+</div>

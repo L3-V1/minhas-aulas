@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+import Capa from "../components/Capa.astro";
+import Sobre from "../components/Sobre.astro";
+import Contato from "../components/Contato.astro";
+import CartaoAula from "../components/CartaoAula.astro";
+import DestaqueAula from "../components/DestaqueAula.astro";
+import { aulasOrdenadas, professor } from "../lib/conteudo";
+
+const p = await professor();
+const aulas = await aulasOrdenadas();
+const destaque = aulas.at(-1);
+const demais = aulas.slice(0, -1);
+const mostrarSobre = Boolean(p.sobre?.length || p.comoTrabalho?.length);
+---
+
+<Base
+  titulo={`${p.nome}: aulas de ${p.disciplina}`}
+  descricao={`Aulas e experimentos de ${p.disciplina} do professor ${p.nome}, da ${p.escola}: quem ele é, como trabalha, os vídeos das aulas e como entrar em contato.`}
+  pagina="inicio"
+>
+  <Capa mostrarSobre={mostrarSobre} />
+
+  <main>
+    <Sobre />
+
+    <section class="secao" id="aulas" aria-labelledby="titulo-aulas">
+      <h2 id="titulo-aulas">Aulas</h2>
+      {aulas.length === 0 && <p class="aviso">Nenhuma aula publicada ainda. Volte em breve.</p>}
+      <DestaqueAula aula={destaque} />
+      <ul class="galeria">
+        {demais.map((aula) => <CartaoAula aula={aula} />)}
+      </ul>
+    </section>
+
+    <Contato />
+  </main>
+</Base>

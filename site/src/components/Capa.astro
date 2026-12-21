@@ -1,0 +1,71 @@
+---
+import { Image } from "astro:assets";
+import { professor } from "../lib/conteudo";
+
+interface Props {
+  mostrarSobre: boolean;
+}
+const { mostrarSobre } = Astro.props;
+const p = await professor();
+---
+
+<header class="capa" id="inicio">
+  <div class="capa-texto">
+    <div>{p.foto && <Image class="retrato" src={p.foto} width={256} alt={`Foto de ${p.nome}`} />}</div>
+    <h1>{p.nome}</h1>
+    <p class="anotacao">Professor de {p.disciplina} na {p.escola}</p>
+    <p class="apresentacao">{p.apresentacao}</p>
+    <p class="capa-acoes">
+      <a class="botao" href="#aulas">Ver as aulas ↓</a>
+      {mostrarSobre && <a class="capa-sobre" href="#sobre">Sobre o professor</a>}
+    </p>
+  </div>
+
+  <svg
+    class="esquema"
+    viewBox="0 0 420 296"
+    role="img"
+    aria-label="Esquema desenhado à mão: a trajetória em parábola de um foguete de garrafa PET, com os vetores de velocidade."
+  >
+    <defs>
+      <filter id="tremido" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" scale="2.6"></feDisplacementMap>
+      </filter>
+    </defs>
+
+    <g class="tinta" filter="url(#tremido)">
+      <path class="traco" pathLength="1" d="M40 262 L404 262"></path>
+      <path class="traco" pathLength="1" d="M396 256 L404 262 L396 268"></path>
+      <path class="traco" pathLength="1" d="M40 262 L40 18"></path>
+      <path class="traco" pathLength="1" d="M34 26 L40 18 L46 26"></path>
+
+      <path class="traco trajetoria" pathLength="1" d="M40 262 Q200 -102 360 262"></path>
+
+      <path class="surge guia" d="M200 84 L200 262"></path>
+      <path class="traco fino" pathLength="1" style="--atraso: 1.5s" d="M70 262 A30 30 0 0 0 52 235"></path>
+
+      <g class="vermelho">
+        <path class="traco" pathLength="1" style="--atraso: 1.3s" d="M40 262 L71 191"></path>
+        <path class="traco" pathLength="1" style="--atraso: 1.6s" d="M73 202 L71 191 L63 198"></path>
+      </g>
+
+      <g class="surge" transform="translate(136 109) rotate(-42.3)">
+        <path class="fino" d="M-25 0 L-42 0 M-24 -3 L-37 -8 M-24 3 L-37 8"></path>
+        <path class="garrafa" d="M-22 -3 L-16 -3 L-16 -7 L8 -7 Q18 -6 25 0 Q18 6 8 7 L-16 7 L-16 3 L-22 3 Z"></path>
+        <path class="garrafa" d="M-16 -7 L-24 -14 L-8 -7 Z M-16 7 L-24 14 L-8 7 Z"></path>
+        <path class="vermelho" d="M31 0 L66 0 M58 -5 L66 0 L58 5"></path>
+      </g>
+    </g>
+
+    <g class="surge rotulos">
+      <text x="409" y="258">x</text>
+      <text x="48" y="24">y</text>
+      <text x="84" y="222" class="vermelho">v₀</text>
+      <text x="74" y="250">θ</text>
+      <text x="192" y="56" class="vermelho">v</text>
+      <text x="207" y="180">altura máxima</text>
+      <text x="200" y="286" text-anchor="middle">alcance</text>
+    </g>
+  </svg>
+</header>
