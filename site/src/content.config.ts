@@ -3,6 +3,7 @@
 import { defineCollection, z } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { load } from "js-yaml";
+import * as esquemas from "./lib/esquemas";
 
 const CONTEUDO = "../conteudo";
 
@@ -10,18 +11,11 @@ const CONTEUDO = "../conteudo";
 const semExtensao = (entrada: string) => entrada.replace(/\.(md|json)$/, "");
 const pasta = (entrada: string) => entrada.split("/").slice(0, -1).join("/");
 
-const texto = z.string().trim().min(1);
+const { texto } = esquemas;
 
 const aulas = defineCollection({
   loader: glob({ base: `${CONTEUDO}/aulas`, pattern: "*.md", generateId: ({ entry }) => semExtensao(entry) }),
-  schema: ({ image }) =>
-    z.object({
-      titulo: texto,
-      descricao: texto,
-      imagem: image(),
-      video: z.string().url({ message: "video precisa ser um link completo (https://...)" }),
-      ordem: z.number(),
-    }),
+  schema: ({ image }) => esquemas.aulaSemImagem.extend({ imagem: image() }),
 });
 
 const professor = defineCollection({
@@ -45,12 +39,12 @@ const professor = defineCollection({
 
 const trilhas = defineCollection({
   loader: glob({ base: `${CONTEUDO}/trilhas`, pattern: "*/trilha.md", generateId: ({ entry }) => pasta(entry) }),
-  schema: z.object({ titulo: texto, descricao: texto, ordem: z.number() }),
+  schema: esquemas.trilha,
 });
 
 const modulos = defineCollection({
   loader: glob({ base: `${CONTEUDO}/trilhas`, pattern: "*/*/modulo.md", generateId: ({ entry }) => pasta(entry) }),
-  schema: z.object({ titulo: texto, descricao: texto.optional(), ordem: z.number() }),
+  schema: esquemas.modulo,
 });
 
 const topicos = defineCollection({
@@ -59,30 +53,12 @@ const topicos = defineCollection({
     pattern: ["*/*/*.md", "!*/*/modulo.md"],
     generateId: ({ entry }) => semExtensao(entry),
   }),
-  schema: z.object({
-    titulo: texto,
-    resumo: texto,
-    ordem: z.number(),
-    // pedida -> rascunho (worker) -> publicada (Professor); falhou se o worker não conseguiu.
-    apostila: z.enum(["pedida", "rascunho", "publicada", "falhou"]),
-    orientacao_apostila: z.string().optional(),
-    aulas: z.array(z.string()).default([]),
-    animacoes_citadas: z.array(z.string()).default([]),
-  }),
+  schema: esquemas.topico,
 });
 
-// O worker grava muitos outros campos; o site valida só os que usa.
 const animacoes = defineCollection({
   loader: glob({ base: `${CONTEUDO}/animacoes`, pattern: "*.json", generateId: ({ entry }) => semExtensao(entry) }),
-  schema: z
-    .object({
-      id: texto,
-      topico_id: z.string().optional(),
-      estado: z.string(),
-      roteiro: z.object({ titulo: texto }).passthrough().nullable().optional(),
-      drive_id: z.string().nullable().optional(),
-    })
-    .passthrough(),
+  schema: esquemas.animacao,
 });
 
 export const collections = { aulas, professor, trilhas, modulos, topicos, animacoes };

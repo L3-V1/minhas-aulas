@@ -1,8 +1,8 @@
 ---
 // Moldura de todas as páginas: <head>, cores e fontes de worker/tema/tokens.json, menu e rodapé.
-import tokens from "../../../worker/tema/tokens.json";
 import Menu from "../components/Menu.astro";
 import { arvoreDeTrilhas, professor } from "../lib/conteudo";
+import { urlFontes, variaveisTema } from "../lib/tema";
 import "../estilos/styles.css";
 
 interface Props {
@@ -14,19 +14,6 @@ interface Props {
   impressao?: boolean;
 }
 const { titulo, descricao, pagina, impressao = false } = Astro.props;
-
-// Pilhas de fonte: a fonte do tema primeiro, as de reserva depois.
-const reservas: Record<string, string> = {
-  manuscrita: '"Comic Sans MS", cursive',
-  texto: "Verdana, sans-serif",
-};
-const variaveis = [
-  ...Object.entries(tokens.cores).map(([nome, cor]) => `--${nome.replaceAll("_", "-")}: ${cor};`),
-  ...Object.entries(tokens.fontes).map(([nome, fonte]) => `--${nome}: "${fonte}", ${reservas[nome] ?? "sans-serif"};`),
-].join(" ");
-const familias = Object.values(tokens.fontes)
-  .map((fonte) => `family=${fonte.replaceAll(" ", "+")}:wght@400;700`)
-  .join("&");
 
 const p = await professor();
 const mostrarSobre = Boolean(p.sobre?.length || p.comoTrabalho?.length);
@@ -44,8 +31,8 @@ const mostrarTrilhas = (await arvoreDeTrilhas()).length > 0;
     <title>{titulo}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href={`https://fonts.googleapis.com/css2?${familias}&display=swap`} rel="stylesheet" />
-    <style is:inline set:html={`:root { ${variaveis} }`}></style>
+    <link href={urlFontes} rel="stylesheet" />
+    <style is:inline set:html={`:root { ${variaveisTema} }`}></style>
     <slot name="head" />
   </head>
 
