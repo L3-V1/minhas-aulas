@@ -39,6 +39,19 @@ def drive_pastas() -> Path:
     return DADOS / "drive.json"
 
 
+def repo_fila() -> Path:
+    """Clone dedicado do worker (o checkout de desenvolvimento não é tocado)."""
+    return Path(os.environ.get("MINHAS_AULAS_REPO", DADOS / "repo"))
+
+
+def trava() -> Path:
+    return DADOS / "worker.lock"
+
+
+def pausa() -> Path:
+    return DADOS / "pausa.json"
+
+
 VOZ_PADRAO = "pt_BR-faber-medium"
 PALAVRAS_POR_MINUTO = 150
 
@@ -57,3 +70,10 @@ FERRAMENTAS_ANIMACAO = "Read,Write,Edit,Bash,Glob,Grep"
 PERMITIDAS_ANIMACAO = "Read,Write,Edit,Glob,Grep,Bash(manim:*),Bash(uv run manim:*),Bash(ls:*),Bash(ffprobe:*),Bash(ffmpeg:*)"
 
 CODIGO_PAUSADO = 75  # EX_TEMPFAIL
+
+# Fila
+RAMO = "main"
+AUTOR_NOME = "worker"
+AUTOR_EMAIL = "worker@minhas-aulas.invalid"
+PAUSA_SEM_HORARIO_S = 60 * 60
+TENTATIVAS_PUSH = 3
