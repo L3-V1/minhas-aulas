@@ -42,6 +42,10 @@ _Evite_: script, prompt
 O texto de estudo de um conteúdo, rascunhado pela IA e revisado pelo Professor antes de ser publicado.
 _Evite_: material, resumo, PDF
 
+**Painel**:
+A página do site (`/painel/`, fora do menu) em que o Professor e o Levi, logados com o GitHub, montam as Trilhas, pedem e aprovam Apostilas e Animações e cadastram Aulas. Cada ação é um commit no repositório.
+_Evite_: admin, dashboard, área restrita
+
 **Fila**:
 O conjunto de Animações e Apostilas pedidas que o worker ainda tem de produzir, lido dos estados dos arquivos em `conteudo/`. O worker atende um item por vez, o mais antigo primeiro.
 _Evite_: job, tarefa, backlog

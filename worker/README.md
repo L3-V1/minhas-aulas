@@ -56,9 +56,9 @@ Todos os commits do worker levam `[skip ci]`, menos a publicação de Animação
 
 Tópico: `apostila: pedida` no frontmatter faz o worker escrever o corpo (a Apostila) e trocar para `apostila: rascunho`; o Professor revisa e muda para `publicada`. O campo opcional `orientacao_apostila` (texto livre) entra no pedido ao Claude. Se a geração falhar, fica `apostila: falhou` (o motivo vai no commit e no journal); volte para `pedida` para tentar de novo. Só a linha `apostila:` e o corpo são reescritos; o resto do frontmatter fica como está.
 
-### Pedir à mão
+### Pedir pelo painel (ou à mão)
 
-Até o painel existir, é editar e dar push no checkout de desenvolvimento. Uma Animação nova:
+O normal é pedir, aprovar e publicar pelo painel (`/minhas-aulas/painel/`, ver o `README.md` da raiz): cada ação vira um commit na `main` pela API do GitHub, com o autor logado. À mão, é editar e dar push no checkout de desenvolvimento. Uma Animação nova:
 
 ```json
 {

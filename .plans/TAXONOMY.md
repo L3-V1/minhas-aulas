@@ -29,3 +29,5 @@ features, fixes, refactors, spikes, docs, chores
         - [Fase 2 do Roadmap 01: migração para Astro e Trilhas públicas](roadmaps/roadmap-01/phases/phase-02/phase-02-migracao-astro-trilhas-publicas.md)
       - **phase-03/**
         - [Fase 3 do Roadmap 01: fila no repositório e worker como serviço](roadmaps/roadmap-01/phases/phase-03/phase-03-fila-worker-servico-systemd.md)
+      - **phase-04/**
+        - [Fase 4 do Roadmap 01: painel de administração](roadmaps/roadmap-01/phases/phase-04/phase-04-painel-administracao-github-app.md)
