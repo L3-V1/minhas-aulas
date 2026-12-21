@@ -4,8 +4,40 @@
   "objetivo": "Entender que no MRU o gráfico da velocidade pelo tempo é uma reta horizontal e que a área sob essa reta é o deslocamento.",
   "publico": "Alunos da 1ª série do ensino médio",
   "duracao_alvo": "2 min",
-  "estado": "produzindo",
-  "roteiro": null,
+  "estado": "roteiro_em_revisao",
+  "roteiro": {
+    "titulo": "Gráfico da velocidade pelo tempo no movimento uniforme",
+    "cenas": [
+      {
+        "fala": "Um carrinho anda numa estrada reta. A cada segundo, ele percorre dez metros. A velocidade dele não muda: é sempre dez metros por segundo. Esse é o movimento retilíneo uniforme. Hoje vamos ver como fica o gráfico da velocidade pelo tempo desse carrinho.",
+        "visual": "Um carrinho desenhado com retângulo e dois círculos anda sobre uma linha reta com marcas a cada dez metros. Acima dele aparece uma seta com o rótulo $v = 10\\,\\text{m/s}$."
+      },
+      {
+        "fala": "Vamos anotar a velocidade a cada segundo. No instante zero, dez metros por segundo. Em um segundo, dez. Em dois segundos, dez. E assim até cinco segundos. O valor da velocidade é sempre o mesmo.",
+        "visual": "Uma tabela pequena com duas colunas, $t\\,(\\text{s})$ de 0 a 5 e $v\\,(\\text{m/s})$ sempre igual a 10, é preenchida linha por linha enquanto o carrinho avança."
+      },
+      {
+        "fala": "Agora levamos esses valores para um gráfico. No eixo horizontal fica o tempo, em segundos. No eixo vertical fica a velocidade, em metros por segundo. Todos os pontos ficam na mesma altura, no dez. Ligando os pontos, temos uma reta horizontal. Reta horizontal quer dizer velocidade constante.",
+        "visual": "Eixos com $t\\,(\\text{s})$ de 0 a 5 e $v\\,(\\text{m/s})$ de 0 a 12. Seis pontos aparecem na altura 10 e são ligados por uma reta horizontal destacada em azul."
+      },
+      {
+        "fala": "Olhe para a região entre essa reta e o eixo do tempo, de zero até cinco segundos. Ela forma um retângulo. A base é o tempo, cinco segundos. A altura é a velocidade, dez metros por segundo. A área é base vezes altura: cinco vezes dez, que dá cinquenta. E segundos vezes metros por segundo dá metros. Então a área vale cinquenta metros.",
+        "visual": "O retângulo sob a reta, de $t=0$ a $t=5\\,\\text{s}$, é preenchido em amarelo claro. A base é marcada com $5\\,\\text{s}$, a altura com $10\\,\\text{m/s}$, e surge $A = 5 \\cdot 10 = 50\\,\\text{m}$."
+      },
+      {
+        "fala": "E quanto o carrinho andou nesses cinco segundos? Ele anda dez metros a cada segundo, durante cinco segundos. São cinquenta metros. É o mesmo número da área! Não é coincidência. O deslocamento é a velocidade vezes o intervalo de tempo. E isso é justamente a altura vezes a base do retângulo.",
+        "visual": "Ao lado do gráfico, o carrinho percorre uma régua de 0 a 50 metros. Aparece a fórmula $\\Delta s = v \\cdot \\Delta t = 10 \\cdot 5 = 50\\,\\text{m}$, ligada por uma seta à área amarela."
+      },
+      {
+        "fala": "Isso vale para qualquer intervalo. De zero a três segundos, a área é três vezes dez, trinta metros. E na régua, o carrinho está exatamente nos trinta metros.",
+        "visual": "Só a parte do retângulo de $t=0$ a $t=3\\,\\text{s}$ fica destacada, com $A = 3 \\cdot 10 = 30\\,\\text{m}$. Na régua, o carrinho para na marca de 30 metros."
+      },
+      {
+        "fala": "Resumindo. No movimento uniforme, o gráfico da velocidade pelo tempo é uma reta horizontal. E a área sob essa reta é o deslocamento do móvel.",
+        "visual": "O gráfico completo volta à tela com a reta azul e o retângulo amarelo. Aparecem duas frases curtas: reta horizontal significa $v$ constante, e área igual a $\\Delta s$."
+      }
+    ]
+  },
   "comentarios": [],
   "drive_id": null,
   "drive_link": null,
@@ -13,8 +45,8 @@
   "sessao_claude": null,
   "tentativas": 0,
   "motivo_falha": null,
-  "estado_anterior": "pedida",
+  "estado_anterior": null,
   "pausada_ate": null,
-  "atualizado_em": "2026-12-21T11:01:17-03:00",
+  "atualizado_em": "2026-12-21T11:01:41-03:00",
   "topico_id": "1-serie/cinematica/mru"
 }
