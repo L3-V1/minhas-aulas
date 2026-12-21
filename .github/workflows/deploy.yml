@@ -37,7 +37,16 @@ jobs:
       # Chromium para imprimir as Apostilas em PDF (scripts/gerar-pdfs.mjs)
       - run: npx playwright install --with-deps chromium
 
+      - run: npm test
+
+      # O painel (/painel/) lê estes valores no build. Client ID e endereço do Worker OAuth são
+      # públicos: ficam em variáveis do repositório (Settings → Secrets and variables → Actions →
+      # Variables), definidas com `gh variable set PAINEL_CLIENT_ID` e `gh variable set PAINEL_OAUTH_URL`.
       - run: npm run build
+        env:
+          PUBLIC_REPO: L3-V1/minhas-aulas
+          PUBLIC_GITHUB_CLIENT_ID: ${{ vars.PAINEL_CLIENT_ID }}
+          PUBLIC_OAUTH_URL: ${{ vars.PAINEL_OAUTH_URL }}
 
       - uses: actions/upload-pages-artifact@v5
         with:
